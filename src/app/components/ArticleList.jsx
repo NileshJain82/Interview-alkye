@@ -9,12 +9,10 @@ const ArticleList = ({ articles }) => {
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
       items: 2,
-      slidesToSlide: 2, // optional, default to 1.
     },
     tablet: {
       breakpoint: { max: 1024, min: 464 },
       items: 2,
-      slidesToSlide: 2, // optional, default to 1.
     },
     mobile: {
       breakpoint: { max: 464, min: 0 },
@@ -24,8 +22,8 @@ const ArticleList = ({ articles }) => {
   };
 
   return (
-    <div className="mt-[62px] md:mt-[88px] flex gap-[40px] flex  overflow-x-auto mx-[29px] md:mx-[40px]">
-      {/* <Carousel
+    <div className="mt-[62px]  md:mt-[88px] gap-[40px] w-full ">
+      <Carousel
         swipeable={true}
         draggable={true}
         showDots={false}
@@ -36,14 +34,17 @@ const ArticleList = ({ articles }) => {
         keyBoardControl={true}
         customTransition="all .5"
         transitionDuration={500}
+        itemClass="px-4"
         containerClass="carousel-container"
         removeArrowOnDeviceType={["tablet", "mobile"]}
-        itemClass="carousel-item-padding-40-px"
-      > */}
-      {articles.map((articleDetails) => (
-        <ArticleCard key={articleDetails.id} articleDetails={articleDetails} />
-      ))}
-      {/* </Carousel> */}
+      >
+        {articles.map((articleDetails) => (
+          <ArticleCard
+            key={articleDetails.id}
+            articleDetails={articleDetails}
+          />
+        ))}
+      </Carousel>
     </div>
   );
 };
